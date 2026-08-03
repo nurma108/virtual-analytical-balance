@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Analytical Balance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- NERACA -->
+    <!-- ========================= -->
+
+    <div class="balance">
+
+        <div class="brand">
+
+            ANALYTICAL BALANCE
+
+        </div>
+
+        <!-- LCD -->
+
+        <div class="lcd">
+
+            <span id="display">
+
+                OFF
+
+            </span>
+
+        </div>
+
+        <!-- Ruang Timbang -->
+
+        <div class="glass">
+
+            <!-- Pintu kiri -->
+
+            <div
+            class="door left"
+            id="leftDoor">
+
+            </div>
+
+            <!-- Pintu kanan -->
+
+            <div
+            class="door right"
+            id="rightDoor">
+
+            </div>
+
+            <!-- Piring -->
+
+   <div class="plate" id="plate">
+
+    <div id="powder"></div>
+
+</div>
+
+        </div>
+
+        <!-- Tombol -->
+
+        <div class="buttons">
+
+            <button id="on">
+
+                ON
+
+            </button>
+
+            <button id="off">
+
+                OFF
+
+            </button>
+
+            <button id="tare">
+
+                TARE
+
+            </button>
+
+            <button id="cal">
+
+                CAL
+
+            </button>
+
+            <button id="door">
+
+                OPEN
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- TOOLBOX -->
+    <!-- ========================= -->
+
+    <div class="toolbox">
+
+        <h2>
+
+            Peralatan Praktikum
+
+        </h2>
+
+        <!-- Kaca Arloji -->
+
+        <div class="tool">
+
+            <div
+            class="watchglass"
+            id="watchglass"
+            draggable="true">
+
+            </div>
+
+            <p>
+
+                Kaca Arloji
+
+            </p>
+
+        </div>
+
+        <!-- Botol NaCl -->
+
+        <div class="tool">
+
+            <div
+            class="bottle"
+            id="bottle">
+
+                <div class="cap"></div>
+
+                <div class="label">
+
+                    NaCl
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Natrium Klorida
+
+            </p>
+
+        </div>
+
+        <!-- Spatula -->
+
+        <div class="tool">
+
+            <div
+            class="spatula"
+            id="spatula">
+
+                <div class="handle"></div>
+
+                <div class="spoon"></div>
+
+            </div>
+
+            <p>
+
+                Spatula
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

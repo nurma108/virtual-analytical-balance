@@ -1,0 +1,698 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Segoe UI,Arial,sans-serif;
+
+    background:linear-gradient(#dfe8ef,#cfd9e4);
+
+    min-height:100vh;
+
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.container{
+
+    width:1200px;
+
+    margin:40px auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+}
+
+/* ===========================
+   NERACA
+=========================== */
+
+.balance{
+
+    width:820px;
+
+    background:linear-gradient(#efefef,#d6d6d6);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    box-shadow:
+    0 18px 35px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   JUDUL
+=========================== */
+
+.brand{
+
+    text-align:center;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    letter-spacing:4px;
+
+    color:#444;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   LCD
+=========================== */
+
+.lcd{
+
+    height:85px;
+
+    background:#b9ff98;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:
+    inset 0 0 12px rgba(0,0,0,.35);
+
+    margin-bottom:25px;
+
+}
+
+#display{
+
+    font-size:46px;
+
+    font-family:monospace;
+
+}
+
+/* ===========================
+   RUANG TIMBANG
+=========================== */
+
+.glass{
+
+    position:relative;
+
+    height:330px;
+
+    border:5px solid #8b8b8b;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,.45),
+        rgba(255,255,255,.15)
+    );
+
+    backdrop-filter:blur(5px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ===========================
+   PINTU KACA
+=========================== */
+
+.door{
+
+    position:absolute;
+
+    top:0;
+
+    width:50%;
+
+    height:100%;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(2px);
+
+    transition:.7s;
+
+    z-index:10;
+
+}
+
+.left{
+
+    left:0;
+
+    border-right:2px solid rgba(255,255,255,.6);
+
+}
+
+.right{
+
+    right:0;
+
+    border-left:2px solid rgba(255,255,255,.6);
+
+}
+
+.left.open{
+
+    transform:translateX(-100%);
+
+}
+
+.right.open{
+
+    transform:translateX(100%);
+
+}
+
+/* efek pantulan kaca */
+
+.door::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:45%;
+
+    top:0;
+
+    width:8px;
+
+    height:100%;
+
+    background:rgba(255,255,255,.25);
+
+}
+
+/* ===========================
+   PIRINGAN
+=========================== */
+
+.plate{
+
+    position:relative;
+
+    width:190px;
+
+    height:190px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at 35% 30%,
+    white,
+    #d7d7d7,
+    #999);
+
+    box-shadow:
+
+    inset 0 5px 10px rgba(255,255,255,.8),
+
+    0 15px 25px rgba(0,0,0,.30);
+
+}
+
+/* ===========================
+   TOMBOL
+=========================== */
+
+.buttons{
+
+    margin-top:25px;
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:12px;
+
+}
+
+button{
+
+    height:58px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(#ffffff,#d7d7d7);
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 5px 12px rgba(0,0,0,.25);
+
+    transition:.2s;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+button:active{
+
+    transform:translateY(2px);
+
+    box-shadow:none;
+
+}
+
+/* ===========================
+   TOOLBOX
+=========================== */
+
+.toolbox{
+
+    width:300px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:
+
+    0 12px 25px rgba(0,0,0,.25);
+
+}
+
+.toolbox h2{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   TOOL
+=========================== */
+
+.tool{
+
+    margin-bottom:35px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+/* ===========================
+   KACA ARLOJI
+=========================== */
+
+.watchglass{
+
+    width:95px;
+
+    height:95px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(255,255,255,.75),
+
+    rgba(255,255,255,.15));
+
+    border:4px solid rgba(255,255,255,.8);
+
+    box-shadow:
+
+    inset 0 0 15px rgba(255,255,255,.8),
+
+    0 8px 18px rgba(0,0,0,.25);
+
+    cursor:grab;
+
+}
+
+.watchglass.onPlate{
+
+    position:absolute;
+
+    width:100px;
+
+    height:100px;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:25;
+
+}
+
+/* ===========================
+   BOTOL
+=========================== */
+
+.bottle{
+
+    width:70px;
+
+    height:100px;
+
+    border:3px solid #555;
+
+    border-radius:10px;
+
+    background:white;
+
+    position:relative;
+
+    cursor:pointer;
+
+}
+
+.cap{
+
+    width:34px;
+
+    height:18px;
+
+    background:#444;
+
+    border-radius:5px;
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    top:-18px;
+
+}
+
+.label{
+
+    position:absolute;
+
+    width:100%;
+
+    text-align:center;
+
+    top:35px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================
+   SPATULA LABORATORIUM
+========================== */
+
+.spatula{
+
+    width:180px;
+    height:45px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transform:rotate(-8deg);
+
+    transition:.25s;
+
+}
+
+/* ==========================
+   GAGANG SPATULA
+========================== */
+
+.handle{
+
+    position:absolute;
+
+    left:8px;
+    top:19px;
+
+    width:125px;
+    height:9px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #dcdcdc 35%,
+        #999999 60%,
+        #eeeeee 100%
+    );
+
+    border-radius:8px;
+
+    box-shadow:
+    0 2px 3px rgba(0,0,0,.35);
+
+}
+
+/* ujung gagang */
+
+.handle::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-5px;
+    top:1px;
+
+    width:12px;
+    height:7px;
+
+    border-radius:5px;
+
+    background:#777;
+
+}
+
+/* ==========================
+   SENDOK / UJUNG SPATULA
+========================== */
+
+.spoon{
+
+    position:absolute;
+
+    right:0;
+    top:5px;
+
+    width:55px;
+    height:32px;
+
+    border-radius:
+    6px 18px 18px 6px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffffff,
+        #d8d8d8 45%,
+        #999999 60%,
+        #eeeeee
+    );
+
+    border:1px solid #888;
+
+    box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.9),
+    0 3px 5px rgba(0,0,0,.3);
+
+}
+
+/* bagian cekung tempat serbuk */
+
+.spoon::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:9px;
+    top:7px;
+
+    width:35px;
+    height:15px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        ellipse at center,
+        #8f8f8f,
+        #c8c8c8 60%,
+        #eeeeee
+    );
+
+    box-shadow:
+    inset 0 2px 4px rgba(0,0,0,.25);
+
+}
+
+/* ==========================
+   SAAT MEMBAWA NaCl
+========================== */
+
+.spatula.active{
+
+    transform:
+    rotate(-8deg)
+    translateY(-3px);
+
+}
+
+/* serbuk di ujung spatula */
+
+.spatula.active .spoon{
+
+    background:
+    linear-gradient(
+        to bottom,
+        #ffffff,
+        #d6d6d6,
+        #a5a5a5
+    );
+
+    box-shadow:
+    0 0 10px rgba(255,255,255,.8),
+    0 3px 6px rgba(0,0,0,.35);
+
+}
+
+/* NaCl yang dibawa spatula */
+
+.spatula.active .spoon::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:10px;
+    top:6px;
+
+    width:34px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            #fff06a 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 45% 35%,
+            #fff4a8 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            #ffe94d 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 85% 30%,
+            #fff4a8 0 2px,
+            transparent 3px
+        );
+
+    background-size:10px 10px;
+
+}
+
+/* ==========================
+   SERBUK NaCl
+========================== */
+
+#powder{
+
+    position:absolute;
+
+    left:50%;
+
+    top:45%;
+
+    transform:translate(-50%,-50%);
+
+    width:70px;
+
+    height:70px;
+
+    pointer-events:none;
+
+}
+
+/* Butiran serbuk */
+
+/* ==========================
+   SERBUK NaCl - LEBIH TERLIHAT
+========================== */
+
+.dot{
+
+    width:8px;
+    height:8px;
+
+    background:#fff4a8;
+
+    border:1px solid #d6bd45;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    box-shadow:
+        0 0 4px rgba(255,220,80,.9),
+        0 1px 3px rgba(0,0,0,.45);
+
+    animation:fall .4s ease;
+
+}
